@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuros en Inglés · Práctica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root{
+    /* 💚🤍 Colores Club Atlético Banfield */
+    --pink:#00913f;        /* verde Banfield (acento principal) */
+    --pink-soft:#c4e9d1;   /* verde muy claro */
+    --lilac:#00622c;       /* verde oscuro */
+    --lilac-soft:#d8efdf;  /* verde suave */
+    --mint:#33b06a;
+    --mint-soft:#dff5e8;
+    --yellow:#ffe08a;
+    --blue:#2ea36a;
+    --ink:#233b2c;         /* verde-tinta para el texto */
+    --ink-soft:#5f7a68;
+    --card:#ffffff;
+    --ok:#2e8b57;
+    --ok-bg:#dff5e8;
+    --bad:#d1495b;
+    --bad-bg:#ffe1e5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    /* rayas verticales verde/blanco como la camiseta del Taladro */
+    background:
+      radial-gradient(circle at 50% 0%, rgba(0,145,63,.18), transparent 55%),
+      repeating-linear-gradient(90deg,
+        #eef9f1 0px, #eef9f1 46px,
+        #d7f0de 46px, #d7f0de 92px);
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:22px}
+  h1{
+    font-family:'Fredoka',sans-serif;
+    font-size:2.1rem;font-weight:700;
+    color:var(--pink);
+    text-shadow:2px 2px 0 #fff, 3px 3px 0 var(--lilac);
+  }
+  header p{color:var(--ink-soft);font-weight:600;margin-top:4px}
+  .escudo{filter:drop-shadow(0 4px 6px rgba(0,98,44,.35));margin-bottom:6px}
+  .lema{font-weight:800;color:var(--pink);margin-top:8px;letter-spacing:.3px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:10px;justify-content:center;margin:22px 0}
+  .tab-btn{
+    font-family:'Fredoka',sans-serif;font-size:1.05rem;font-weight:600;
+    border:none;cursor:pointer;padding:12px 26px;border-radius:20px;
+    background:#fff;color:var(--ink-soft);
+    box-shadow:0 4px 0 var(--pink-soft);
+    transition:transform .12s, box-shadow .12s, background .2s, color .2s;
+  }
+  .tab-btn:hover{transform:translateY(-2px)}
+  .tab-btn.active{
+    background:linear-gradient(135deg,var(--pink),var(--lilac));
+    color:#fff;box-shadow:0 4px 0 #00622c;
+  }
+
+  .panel{display:none;animation:pop .3s ease}
+  .panel.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Cards */
+  .card{
+    background:var(--card);border-radius:22px;padding:20px 22px;margin-bottom:16px;
+    box-shadow:0 8px 22px rgba(180,150,200,.15);
+    border:2px solid #fff;
+  }
+  .card h2{
+    font-family:'Fredoka',sans-serif;font-size:1.25rem;margin-bottom:6px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.4px;
+    text-transform:uppercase;padding:4px 10px;border-radius:12px;margin-bottom:10px;
+    color:#fff;
+  }
+  .formula{
+    background:#fbf6ff;border-left:5px solid var(--lilac);
+    border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;
+    font-weight:700;font-family:'Fredoka',sans-serif;
+  }
+  .when{margin:6px 0}
+  .signals{color:var(--ink-soft);font-size:.95rem}
+  .ex{
+    background:var(--mint-soft);border-radius:12px;padding:8px 12px;margin-top:8px;
+    font-style:italic;font-weight:600;
+  }
+  .ex b{font-style:normal;color:var(--ok);background:#fff;padding:1px 5px;border-radius:6px}
+  .intro{
+    background:linear-gradient(135deg,#fff,#eaf7ee);
+  }
+  .method{list-style:none;counter-reset:step}
+  .method li{
+    counter-increment:step;position:relative;padding:10px 10px 10px 46px;margin:6px 0;
+    background:#fff;border-radius:14px;box-shadow:0 3px 10px rgba(180,150,200,.1);
+  }
+  .method li::before{
+    content:counter(step);position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,var(--pink),var(--lilac));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;
+  }
+  .method li b{color:var(--pink)}
+  .vs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .vs>div{flex:1;min-width:180px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 3px 10px rgba(180,150,200,.1)}
+  .vs h4{font-family:'Fredoka',sans-serif;margin-bottom:4px}
+
+  /* Quiz */
+  .quiz-top{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#fff;border-radius:20px;padding:12px 18px;margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(180,150,200,.15);font-weight:800;
+  }
+  .score{color:var(--pink)}
+  .progress{color:var(--ink-soft);font-size:.9rem}
+  .qtype{
+    font-size:.72rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+    padding:4px 10px;border-radius:12px;color:#fff;display:inline-block;margin-bottom:10px;
+  }
+  .t-mc{background:var(--lilac)}
+  .t-tf{background:var(--blue)}
+  .question{font-family:'Fredoka',sans-serif;font-size:1.15rem;margin-bottom:14px;line-height:1.4}
+  .question em{color:var(--pink);font-style:normal;background:#fff3f8;padding:1px 6px;border-radius:6px}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;
+    background:#fff;border:2px solid var(--pink-soft);border-radius:16px;
+    padding:13px 16px;cursor:pointer;color:var(--ink);
+    transition:transform .1s, border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pink)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .tf-row{display:flex;gap:12px}
+  .tf-row .opt{flex:1;text-align:center;font-size:1.05rem}
+  .feedback{
+    margin-top:14px;border-radius:16px;padding:14px 16px;font-weight:600;
+    display:none;animation:pop .25s ease;line-height:1.45;
+  }
+  .feedback.show{display:block}
+  .feedback.good{background:var(--ok-bg);border:2px solid var(--ok)}
+  .feedback.bad{background:var(--bad-bg);border:2px solid var(--bad)}
+  .feedback .head{font-family:'Fredoka',sans-serif;font-size:1.05rem;margin-bottom:4px}
+  .feedback .good-h{color:var(--ok)}
+  .feedback .bad-h{color:var(--bad)}
+  .next-btn{
+    display:block;margin:16px auto 0;font-family:'Fredoka',sans-serif;font-size:1.05rem;
+    font-weight:600;border:none;cursor:pointer;padding:12px 34px;border-radius:20px;
+    background:linear-gradient(135deg,var(--pink),var(--lilac));color:#fff;
+    box-shadow:0 4px 0 #00622c;transition:transform .12s;
+  }
+  .next-btn:hover{transform:translateY(-2px)}
+  .next-btn:disabled{opacity:.4;cursor:default;transform:none}
+
+  .result{text-align:center;padding:30px 20px}
+  .result .big{font-size:3rem;font-family:'Fredoka',sans-serif;color:var(--pink)}
+  .result .emoji{font-size:3.4rem;margin-bottom:10px}
+  .restart{margin-top:18px}
+  .canto{
+    margin-top:16px;background:linear-gradient(135deg,var(--mint-soft),#fff);
+    border:2px dashed var(--pink);border-radius:16px;padding:14px 16px;
+    font-family:'Fredoka',sans-serif;font-weight:600;color:var(--lilac);
+  }
+  .canto span{display:block;margin-top:6px;font-size:.9rem;color:var(--ink-soft);font-weight:700}
+  .footer-note{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="escudo" viewBox="0 0 120 140" width="90" height="105" aria-label="Escudo de Banfield">
+      <defs>
+        <clipPath id="shieldClip">
+          <path d="M10 8 H110 V80 Q110 120 60 134 Q10 120 10 80 Z"/>
+        </clipPath>
+      </defs>
+      <!-- borde -->
+      <path d="M10 8 H110 V80 Q110 120 60 134 Q10 120 10 80 Z"
+            fill="#00622c" />
+      <!-- rayas verticales verde/blanco -->
+      <g clip-path="url(#shieldClip)">
+        <rect x="14" y="12" width="92" height="126" fill="#ffffff"/>
+        <rect x="14"  y="12" width="15.3" height="126" fill="#00913f"/>
+        <rect x="44.6" y="12" width="15.3" height="126" fill="#00913f"/>
+        <rect x="75.3" y="12" width="15.3" height="126" fill="#00913f"/>
+      </g>
+      <!-- monograma -->
+      <text x="60" y="78" text-anchor="middle" font-family="Fredoka,sans-serif"
+            font-size="34" font-weight="700" fill="#00622c">CAB</text>
+    </svg>
+    <h1>💚 Futuros en Inglés 🤍</h1>
+    <p>will · be going to · present simple · present continuous · future continuous · might</p>
+    <p class="lema">🟢⚪ Club Atlético Banfield · El Taladro ⚪🟢</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="teoria">📖 Teoría</button>
+    <button class="tab-btn" data-tab="practica">✏️ Práctica</button>
+  </div>
+
+  <!-- ================= TEORÍA ================= -->
+  <section id="teoria" class="panel active">
+
+    <div class="card intro">
+      <h2>🧭 El método: preguntate esto EN ORDEN</h2>
+      <p style="margin-bottom:10px;color:var(--ink-soft)">Leé la oración y hacete estas preguntas de arriba hacia abajo. La <b>primera que dé “sí”</b> te da el tiempo.</p>
+      <ul class="method">
+        <li><b>¿Es un horario oficial?</b> (tren, ferry, avión, cine, clase) → <b>Present Simple</b> · pistas: leaves, starts, opens + hora fija</li>
+        <li><b>¿La acción estará EN PROGRESO en un momento futuro?</b> → <b>Future Continuous</b> · pista: “this time tomorrow / next week”</li>
+        <li><b>¿Es un plan/cita que YA arreglaste?</b> → <b>Present Continuous</b> · pista: tonight, next weekend + ya coordinado</li>
+        <li><b>¿Hay una PRUEBA a la vista o una intención decidida?</b> → <b>be going to</b> · pistas: Look!, nubes, decisión propia</li>
+        <li><b>¿Es una predicción/opinión bastante segura?</b> → <b>will</b> · pistas: probably, I think, I'm sure</li>
+        <li><b>¿Es solo POSIBLE, no seguro?</b> → <b>might</b> · pistas: (possible), maybe, perhaps</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:var(--mint)">present simple</span>
+      <h2>🚆 Present Simple — horarios</h2>
+      <div class="formula">verbo (+s en he/she/it)</div>
+      <p class="when"><b>Cuándo:</b> horarios oficiales y fijos (transporte, cine, clases).</p>
+      <p class="signals"><b>Pistas:</b> leaves, arrives, starts, opens + hora oficial.</p>
+      <div class="ex">Our train <b>leaves</b> at 6:15 tomorrow morning.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:var(--pink)">present continuous</span>
+      <h2>📅 Present Continuous — arreglos</h2>
+      <div class="formula">am / is / are + verbo-<u>ing</u></div>
+      <p class="when"><b>Cuándo:</b> un plan/cita ya coordinado con otras personas, con día y hora (como agenda).</p>
+      <p class="signals"><b>Pistas:</b> tonight, tomorrow afternoon, next weekend + algo ya arreglado.</p>
+      <div class="ex">I <b>am meeting</b> my friends at the mall tomorrow afternoon.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:var(--blue)">be going to</span>
+      <h2>🌧️ be going to — intención / prueba</h2>
+      <div class="formula">am / is / are + going to + verbo <u>base</u></div>
+      <p class="when"><b>Cuándo:</b> una intención ya decidida, o una predicción con <b>prueba a la vista</b>.</p>
+      <p class="signals"><b>Pistas:</b> Look!, evidencia visible, una decisión personal firme.</p>
+      <div class="ex">Look at the sky, it <b>is going to</b> snow.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:var(--lilac)">future continuous</span>
+      <h2>🏖️ Future Continuous — en progreso</h2>
+      <div class="formula">will be + verbo-<u>ing</u></div>
+      <p class="when"><b>Cuándo:</b> la acción estará <b>en progreso</b> en un momento futuro concreto.</p>
+      <p class="signals"><b>Pista clave:</b> “this time tomorrow / next week / next month”.</p>
+      <div class="ex">This time next week I <b>will be lying</b> on the beach.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:#00913f">will</span>
+      <h2>🔮 will — predicción / opinión</h2>
+      <div class="formula">will + verbo <u>base</u>&nbsp;&nbsp;(¡sin “be”!)</div>
+      <p class="when"><b>Cuándo:</b> predicción u opinión bastante segura, o decisión del momento.</p>
+      <p class="signals"><b>Pistas:</b> I think, probably, I'm sure, definitely.</p>
+      <div class="ex">I think our team <b>will win</b> the match.</div>
+    </div>
+
+    <div class="card">
+      <span class="tag" style="background:#00622c">might</span>
+      <h2>🤔 might — posibilidad</h2>
+      <div class="formula">might + verbo <u>base</u>&nbsp;&nbsp;(¡sin “be”!)</div>
+      <p class="when"><b>Cuándo:</b> algo posible pero <b>no seguro</b>.</p>
+      <p class="signals"><b>Pista clave:</b> (possible), maybe, perhaps. Ojo: no uses maybe + might juntos.</p>
+      <div class="ex">People <b>might use</b> cable cars more often in the future.</div>
+    </div>
+
+    <div class="card">
+      <h2>⚔️ Las 3 confusiones típicas</h2>
+      <div class="vs">
+        <div>
+          <h4>will vs might</h4>
+          <p><b>will</b> = seguro/probable.<br><b>might</b> = solo posible. Si ves “(possible)” → might.</p>
+        </div>
+        <div>
+          <h4>will vs be going to</h4>
+          <p><b>be going to</b> = intención decidida o prueba a la vista.<br><b>will</b> = opinión sin prueba.</p>
+        </div>
+        <div>
+          <h4>present cont. vs future cont.</h4>
+          <p>Las dos con -ing.<br><b>am doing</b> = arreglo agendado.<br><b>will be doing</b> = en progreso en un momento.</p>
+        </div>
+      </div>
+      <div class="formula" style="margin-top:14px;border-color:var(--pink)">
+        🥇 Regla de oro: el <u>be</u> solo aparece en las formas con -ing. Si tu verbo NO termina en -ing, NO lleva “be”.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRÁCTICA ================= -->
+  <section id="practica" class="panel">
+    <div class="quiz-top">
+      <span class="score">⭐ <span id="scoreN">0</span> pts</span>
+      <span class="progress">Pregunta <span id="qNow">1</span> / <span id="qTotal">0</span></span>
+    </div>
+
+    <div class="card" id="quizCard">
+      <span class="qtype" id="qType">Multiple choice</span>
+      <div class="question" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <button class="next-btn" id="nextBtn" disabled>Siguiente →</button>
+    </div>
+  </section>
+
+  <p class="footer-note">Hecho con 💗 para practicar los futuros · ¡Podés repetir el quiz las veces que quieras!</p>
+</div>
+
+<script>
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Preguntas ---------- */
+const QUESTIONS = [
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>Our train ___ at 6:15 tomorrow morning.</em>',
+    options:['leaves','is leaving','will be leaving','is going to leave'],
+    answer:0,
+    why:'Es un <b>horario oficial</b> (un tren a una hora fija) → <b>Present Simple</b>. Pista: la hora exacta 6:15.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>Look at the sky! It ___.</em>',
+    options:['snows','will snow','is going to snow','might snow'],
+    answer:2,
+    why:'“Look at the sky” = hay una <b>prueba a la vista</b> → <b>be going to</b>. Y ojo: lleva “is” + going to + verbo base.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>This time next week I ___ on the beach.</em>',
+    options:['lie','will lie','am lying','will be lying'],
+    answer:3,
+    why:'“This time next week” = la acción estará <b>en progreso</b> en ese momento → <b>Future Continuous</b> (will be + -ing). Además lie → lying.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>I think our team ___ the match.</em>',
+    options:['will win','will be win','is winning','might win'],
+    answer:0,
+    why:'“I think” = <b>predicción/opinión</b> bastante segura → <b>will</b> + verbo base. NO lleva “be” (will be win no existe).'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>People ___ cable cars more often in the future. (possible)</em>',
+    options:['will use','are using','might use','use'],
+    answer:2,
+    why:'La pista “(possible)” = algo <b>posible, no seguro</b> → <b>might</b> + verbo base.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>I ___ my friends at the mall tomorrow (ya lo arreglamos).</em>',
+    options:['meet','am meeting','will meet','will be meet'],
+    answer:1,
+    why:'Es un <b>arreglo ya coordinado</b> con otras personas, con día y lugar → <b>Present Continuous</b> (am + meeting).'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“The film is going to starting at 9 tonight.”</em>',
+    answer:false,
+    why:'Doble error: (1) el cine a una hora fija es <b>horario</b> → Present Simple: “The film <b>starts</b> at 9”. (2) después de going to va el verbo <b>base</b> (start), nunca -ing.'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“Maybe robots might cook our food in the future.”</em>',
+    answer:false,
+    why:'“maybe” y “might” dicen lo mismo (posibilidad): es redundante. Elegí una: “Robots <b>might</b> cook…” o “<b>Maybe</b> robots <b>will</b> cook…”.'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“This time tomorrow we will be flying to Rome.”</em>',
+    answer:true,
+    why:'Perfecta ✅. “This time tomorrow” + acción en progreso → <b>Future Continuous</b> (will be + flying).'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“I going to visit my grandma on Sunday.”</em>',
+    answer:false,
+    why:'Falta el “be”: be going to = am/is/are + going to. Debe ser “I <b>am</b> going to visit…”.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>Don\'t worry, I ___ you with your bags!</em> (decisión del momento)',
+    options:['am helping','help','will help','might help'],
+    answer:2,
+    why:'Es una <b>decisión que tomás en el momento</b> de hablar (ofrecerte a ayudar) → <b>will</b>.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>She ___ around Asia this time next month.</em>',
+    options:['travels','will be travelling','is going to travel','might travel'],
+    answer:1,
+    why:'“this time next month” = en progreso en ese momento → <b>Future Continuous</b> (will be + travelling).'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“Look at that bus, it will crash!”</em>',
+    answer:false,
+    why:'Hay <b>prueba a la vista</b> (“look at that bus”) → se usa <b>be going to</b>: “it<b>\'s going to</b> crash”, no will.'
+  },
+  {
+    type:'mc',
+    q:'Elegí la forma correcta: <em>The museum ___ at 10:00 every day.</em>',
+    options:['is opening','opens','will open','is going to open'],
+    answer:1,
+    why:'Horario fijo y repetido → <b>Present Simple</b>: opens.'
+  },
+  {
+    type:'tf',
+    q:'¿Es correcta? → <em>“I definitely won\'t travel by hot air balloon.”</em>',
+    answer:true,
+    why:'Es una <b>predicción/decisión firme</b> con “definitely” → <b>will (won\'t)</b> es válido. (Tu profe también aceptaba “I\'m not going to travel” como intención — las dos sirven.)'
+  }
+];
+
+/* ---------- Lógica del quiz ---------- */
+let idx=0, score=0, answered=false;
+document.getElementById('qTotal').textContent = QUESTIONS.length;
+
+function render(){
+  answered=false;
+  const q=QUESTIONS[idx];
+  document.getElementById('qNow').textContent=idx+1;
+  const typeEl=document.getElementById('qType');
+  typeEl.textContent = q.type==='mc' ? 'Multiple choice' : 'Verdadero o Falso';
+  typeEl.className = 'qtype ' + (q.type==='mc'?'t-mc':'t-tf');
+  document.getElementById('qText').innerHTML=q.q;
+
+  const optWrap=document.getElementById('qOptions');
+  optWrap.innerHTML='';
+  optWrap.className = q.type==='tf' ? 'options tf-row' : 'options';
+
+  if(q.type==='mc'){
+    q.options.forEach((opt,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=opt;
+      b.onclick=()=>choose(i,q.answer,optWrap);
+      optWrap.appendChild(b);
+    });
+  } else {
+    [['✔️ Correcta',true],['❌ Incorrecta',false]].forEach(([label,val])=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.textContent=label;
+      b.onclick=()=>choose(val,q.answer,optWrap);
+      optWrap.appendChild(b);
+    });
+  }
+
+  const fb=document.getElementById('qFeedback');
+  fb.className='feedback'; fb.innerHTML='';
+  const nb=document.getElementById('nextBtn');
+  nb.disabled=true;
+  nb.textContent = idx===QUESTIONS.length-1 ? 'Ver resultado 🎉' : 'Siguiente →';
+}
+
+function choose(picked,correct,wrap){
+  if(answered) return;
+  answered=true;
+  const q=QUESTIONS[idx];
+  const buttons=[...wrap.children];
+  const isRight = picked===correct;
+  if(isRight){ score+=10; document.getElementById('scoreN').textContent=score; }
+
+  // marcar botones
+  if(q.type==='mc'){
+    buttons.forEach((b,i)=>{
+      b.disabled=true;
+      if(i===correct) b.classList.add('correct');
+      if(i===picked && !isRight) b.classList.add('wrong');
+    });
+  } else {
+    // orden: [correcta=true, incorrecta=false]
+    const rightIdx = correct===true?0:1;
+    const pickIdx  = picked===true?0:1;
+    buttons.forEach((b,i)=>{
+      b.disabled=true;
+      if(i===rightIdx) b.classList.add('correct');
+      if(i===pickIdx && !isRight) b.classList.add('wrong');
+    });
+  }
+
+  const fb=document.getElementById('qFeedback');
+  fb.className='feedback show ' + (isRight?'good':'bad');
+  fb.innerHTML = '<div class="head '+(isRight?'good-h':'bad-h')+'">'
+    + (isRight?'¡Muy bien! 🎉':'¡Casi! 💡') + '</div>' + q.why;
+
+  document.getElementById('nextBtn').disabled=false;
+}
+
+document.getElementById('nextBtn').onclick=()=>{
+  if(idx<QUESTIONS.length-1){ idx++; render(); }
+  else showResult();
+};
+
+function showResult(){
+  const max=QUESTIONS.length*10;
+  const pct=Math.round(score/max*100);
+  let emoji,msg;
+  if(pct>=90){emoji='🏆';msg='¡Nivel experta! Dominás los futuros.';}
+  else if(pct>=70){emoji='🌟';msg='¡Muy bien! Casi perfecto, repasá las que fallaste.';}
+  else if(pct>=50){emoji='💪';msg='Vas bien, volvé a la pestaña Teoría y probá de nuevo.';}
+  else {emoji='📖';msg='Tranqui, leé la Teoría y reintentá. ¡Vas a mejorar!';}
+
+  document.getElementById('quizCard').innerHTML=
+    '<div class="result">'
+    + '<div class="emoji">'+emoji+'</div>'
+    + '<div class="big">'+score+' / '+max+'</div>'
+    + '<p style="margin-top:6px;font-weight:700">'+pct+'% de aciertos</p>'
+    + '<p style="margin-top:10px;color:var(--ink-soft);font-weight:600">'+msg+'</p>'
+    + '<div class="canto">🟢⚪ ¡Dale dale Banfield, dale dale Taladro! ⚪🟢<br>'
+    + '<span>Vamos Banfield, hoy hay que ganar… ¡y vos también aprobaste inglés! 💚</span></div>'
+    + '<button class="next-btn restart" onclick="restart()">🔄 Repetir quiz</button>'
+    + '</div>';
+}
+
+window.restart=function(){
+  idx=0;score=0;answered=false;
+  document.getElementById('scoreN').textContent=0;
+  document.getElementById('quizCard').innerHTML=
+     '<span class="qtype" id="qType"></span>'
+    +'<div class="question" id="qText"></div>'
+    +'<div class="options" id="qOptions"></div>'
+    +'<div class="feedback" id="qFeedback"></div>'
+    +'<button class="next-btn" id="nextBtn" disabled>Siguiente →</button>';
+  document.getElementById('nextBtn').onclick=()=>{
+    if(idx<QUESTIONS.length-1){ idx++; render(); } else showResult();
+  };
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
